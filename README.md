@@ -1,6 +1,6 @@
-# AR Properties
+# Real Estate Website — Frontend
 
-A responsive frontend real-estate website for browsing luxury properties and company services.
+A responsive real-estate website frontend for browsing luxury properties and company services.
 
 ## Pages
 
