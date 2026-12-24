@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Properties - Luxury Properties</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#006400',secondary:'#004d00'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #006400;
+            font-family: 'Poppins', sans-serif;
+        }
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .property-card:hover {
+            box-shadow: 0 0 15px rgba(0, 100, 0, 0.3);
+            transform: translateY(-5px);
+        }
+        .search-input:focus {
+            border-color: #006400;
+            box-shadow: 0 0 0 2px rgba(0, 100, 0, 0.2);
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .custom-checkbox {
+            position: relative;
+            padding-left: 30px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .custom-checkbox input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 20px;
+            width: 20px;
+            border: 1px solid #006400;
+            background-color: transparent;
+            border-radius: 4px;
+        }
+        .custom-checkbox:hover input ~ .checkmark {
+            background-color: rgba(0, 100, 0, 0.1);
+        }
+        .custom-checkbox input:checked ~ .checkmark {
+            background-color: #006400;
+        }
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+        .custom-checkbox input:checked ~ .checkmark:after {
+            display: block;
+        }
+        .custom-checkbox .checkmark:after {
+            left: 7px;
+            top: 3px;
+            width: 6px;
+            height: 12px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        .custom-range {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            background: #333;
+            border-radius: 5px;
+            outline: none;
+        }
+        .custom-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #006400;
+            cursor: pointer;
+        }
+        .custom-range::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #006400;
+            cursor: pointer;
+            border: none;
+        }
+        .custom-switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 24px;
+        }
+        .custom-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .switch-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #333;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .switch-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .switch-slider {
+            background-color: #006400;
+        }
+        input:checked + .switch-slider:before {
+            transform: translateX(24px);
+        }
+        .tab-button {
+            border: 1px solid #006400;
+            color: #006400;
+            background-color: transparent;
+        }
+        .tab-button.active {
+            background-color: #006400;
+            color: #000;
+        }
+        .property-detail-tabs .tab-button {
+            border-bottom: 2px solid transparent;
+            border-radius: 0;
+        }
+        .property-detail-tabs .tab-button.active {
+            border-bottom: 2px solid #006400;
+            background-color: transparent;
+            color: #006400;
+            font-weight: 600;
+        }
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.4) 100%);
+        }
+        .filter-sidebar {
+            scrollbar-width: thin;
+            scrollbar-color: #006400 #000;
+        }
+        .filter-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .filter-sidebar::-webkit-scrollbar-track {
+            background: #000;
+        }
+        .filter-sidebar::-webkit-scrollbar-thumb {
+            background-color: #006400;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-95 border-b border-primary border-opacity-20">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-2xl font-['Pacifico'] text-primary">AR Properties</a>
+                
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Home</a>
+                    <a href="#" class="text-primary hover:text-white transition-colors duration-300">Properties</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Services</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">About</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:flex items-center px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button whitespace-nowrap">
+                        <i class="ri-user-line mr-2"></i> Sign In
+                    </button>
+                    <button class="md:hidden w-10 h-10 flex items-center justify-center text-primary">
+                        <i class="ri-menu-line text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Properties Hero -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=luxury%20modern%20mansion%20exterior%20with%20landscaping%2C%20dramatic%20architecture%2C%20black%20and%20dark%20green%20color%20scheme%2C%20ultra%20high-end%20real%20estate%20photography&width=1920&height=600&seq=9&orientation=landscape');">
+            <div class="absolute inset-0 bg-black bg-opacity-70"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center">
+                <h1 class="text-white text-4xl md:text-5xl lg:text-6xl font-bold heading-font mb-4">Our <span class="text-primary">Luxury</span> Properties</h1>
+                <p class="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto">Explore our exclusive collection of premium properties in the world's most desirable locations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Search and Filter -->
+    <section class="py-8 bg-black border-b border-primary border-opacity-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Mobile Filter Button -->
+                <button id="mobileFilterButton" class="lg:hidden flex items-center justify-center gap-2 border border-primary text-primary px-4 py-2 !rounded-button">
+                    <i class="ri-filter-line"></i> Filters
+                </button>
+                
+                <!-- Filter Sidebar -->
+                <div id="filterSidebar" class="hidden lg:block w-full lg:w-80 bg-black p-6 border border-primary border-opacity-20 rounded-lg h-fit sticky top-32 filter-sidebar overflow-y-auto max-h-[calc(100vh-150px)]">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold heading-font">Filters</h3>
+                        <button class="text-gray-400 hover:text-primary">
+                            <i class="ri-close-line text-xl lg:hidden"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Price Range -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold mb-4 heading-font">Price Range</h4>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-400">$500K</span>
+                            <span class="text-gray-400">$20M+</span>
+                        </div>
+                        <input type="range" min="500000" max="20000000" value="5000000" step="100000" class="custom-range">
+                        <div class="flex justify-between mt-4">
+                            <div class="w-[48%]">
+                                <label class="block text-sm text-gray-400 mb-1">Min</label>
+                                <div class="relative">
+                                    <input type="number" min="500000" max="20000000" value="500000" class="w-full bg-black border border-primary text-white px-3 py-2 rounded search-input">
+                                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 text-primary">$</div>
+                                </div>
+                            </div>
+                            <div class="w-[48%]">
+                                <label class="block text-sm text-gray-400 mb-1">Max</label>
+                                <div class="relative">
+                                    <input type="number" min="500000" max="20000000" value="5000000" class="w-full bg-black border border-primary text-white px-3 py-2 rounded search-input">
+                                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 text-primary">$</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Property Type -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold mb-4 heading-font">Property Type</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="hidden">
+                                <div class="w-5 h-5 border border-primary rounded-sm mr-3 flex items-center justify-center">
+                                    <i class="ri-check-line text-white hidden"></i>
+                                </div>
+                                <span class="text-gray-300">All Properties</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="hidden" checked>
+                                <div class="w-5 h-5 border border-primary rounded-sm mr-3 flex items-center justify-center bg-primary">
+                                    <i class="ri-check-line text-white"></i>
+                                </div>
+                                <span class="text-gray-300">Luxury Houses</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="hidden">
+                                <div class="w-5 h-5 border border-primary rounded-sm mr-3 flex items-center justify-center">
+                                    <i class="ri-check-line text-white hidden"></i>
+                                </div>
+                                <span class="text-gray-300">Premium Apartments</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="hidden">
+                                <div class="w-5 h-5 border border-primary rounded-sm mr-3 flex items-center justify-center">
+                                    <i class="ri-check-line text-white hidden"></i>
+                                </div>
+                                <span class="text-gray-300">Exclusive Villas</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="hidden">
+                                <div class="w-5 h-5 border border-primary rounded-sm mr-3 flex items-center justify-center">
+                                    <i class="ri-check-line text-white hidden"></i>
+                                </div>
+                                <span class="text-gray-300">Penthouses</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Bedrooms -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold mb-4 heading-font">Bedrooms</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button">Any</button>
+                            <button class="px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button">1+</button>
+                            <button class="px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button">2+</button>
+                            <button class="px-4 py-2 border border-primary bg-primary text-black hover:bg-opacity-90 transition-colors duration-300 !rounded-button">3+</button>
+                            <button class="px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button">4+</button>
+                            <button class="px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button">5+</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Bathrooms -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold mb-4 heading-font">Bathrooms</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button">Any</button>
+                            <button class="px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button">1+</button>
+                            <button class="px-4 py-2 border border-primary bg-primary text-black hover:bg-opacity-90 transition-colors duration-300 !rounded-button">2+</button>
+                            <button class="px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button">3+</button>
+                            <button class="px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button">4+</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Square Footage -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold mb-4 heading-font">Square Footage</h4>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-400">1,000 sq ft</span>
+                            <span class="text-gray-400">20,000+ sq ft</span>
+                        </div>
+                        <input type="range" min="1000" max="20000" value="5000" step="100" class="custom-range">
+                        <div class="flex justify-between mt-4">
+                            <div class="w-[48%]">
+                                <label class="block text-sm text-gray-400 mb-1">Min</label>
+                                <input type="number" min="1000" max="20000" value="1000" class="w-full bg-black border border-primary text-white px-3 py-2 rounded search-input">
+                            </div>
+                            <div class="w-[48%]">
+                                <label class="block text-sm text-gray-400 mb-1">Max</label>
+                                <input type="number" min="1000" max="20000" value="10000" class="w-full bg-black border border-primary text-white px-3 py-2 rounded search-input">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Amenities -->
+                    <div class="mb-6">
+                        <h4 class="text-lg font-semibold mb-4 heading-font">Amenities</h4>
+                        <div class="space-y-2">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="hidden">
+                                <div class="w-5 h-5 border border-primary rounded-sm mr-3 flex items-center justify-center">
+                                    <i class="ri-check-line text-white hidden"></i>
+                                </div>
+                                <span class="text-gray-300">Swimming Pool</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="hidden" checked>
+                                <div class="w-5 h-5 border border-primary rounded-sm mr-3 flex items-center justify-center bg-primary">
+                                    <i class="ri-check-line text-white"></i>
+                                </div>
+                                <span class="text-gray-300">Gym</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="hidden">
+                                <div class="w-5 h-5 border border-primary rounded-sm mr-3 flex items-center justify-center">
+                                    <i class="ri-check-line text-white hidden"></i>
+                                </div>
+                                <span class="text-gray-300">Garage</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="hidden">
+                                <div class="w-5 h-5 border border-primary rounded-sm mr-3 flex items-center justify-center">
+                                    <i class="ri-check-line text-white hidden"></i>
+                                </div>
+                                <span class="text-gray-300">Garden</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="hidden">
+                                <div class="w-5 h-5 border border-primary rounded-sm mr-3 flex items-center justify-center">
+                                    <i class="ri-check-line text-white hidden"></i>
+                                </div>
+                                <span class="text-gray-300">Waterfront</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-primary text-black font-semibold py-3 px-6 !rounded-button hover:bg-opacity-90 transition-all duration-300">
+                        Apply Filters
+                    </button>
+                    <button class="w-full mt-3 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 py-3 px-6 !rounded-button">
+                        Reset All
+                    </button>
+                </div>
+                
+                <!-- Property Listings -->
+                <div class="flex-1">
+                    <!-- Sort and View Options -->
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                        <p class="text-gray-400">Showing <span class="text-white">12</span> of <span class="text-white">48</span> properties</p>
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center">
+                                <label class="text-gray-400 mr-3">Sort by:</label>
+                                <select class="bg-black border border-primary text-white px-3 py-2 rounded appearance-none search-input pr-8">
+                                    <option>Most Recent</option>
+                                    <option>Price: Low to High</option>
+                                    <option>Price: High to Low</option>
+                                    <option>Square Footage</option>
+                                </select>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button class="w-10 h-10 flex items-center justify-center border border-primary text-primary rounded hover:bg-primary hover:text-black transition-colors duration-300">
+                                    <i class="ri-list-check"></i>
+                                </button>
+                                <button class="w-10 h-10 flex items-center justify-center border border-primary bg-primary text-black rounded hover:bg-opacity-90 transition-colors duration-300">
+                                    <i class="ri-grid-fill"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Property Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Property 1 -->
+                        <div class="property-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://readdy.ai/api/search-image?query=modern%20luxury%20mansion%20exterior%20with%20infinity%20pool%20at%20night%2C%20dramatic%20lighting%2C%20architectural%20masterpiece%2C%20professional%20real%20estate%20photography%2C%20ultra%20high-end%20property&width=600&height=400&seq=10&orientation=landscape" alt="Luxury Villa" class="w-full h-full object-cover object-top">
+                                <div class="absolute top-4 right-4 bg-primary text-black px-3 py-1 rounded-full text-sm font-semibold">Featured</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-xl font-semibold heading-font">Oceanfront Estate</h3>
+                                    <span class="text-white font-bold">$8,500,000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-4">Beverly Hills, California</p>
+                                
+                                <div class="flex justify-between text-sm text-gray-300 mb-6">
+                                    <div class="flex items-center">
+                                        <i class="ri-home-line mr-2 text-primary"></i>
+                                        <span>8,500 sq ft</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="ri-hotel-bed-line mr-2 text-primary"></i>
+                                        <span>6 Beds</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="ri-shower-line mr-2 text-primary"></i>
+                                        <span>8 Baths</span>
+                                    </div>
+                                </div>
+                                
+                                <button class="w-full border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 py-2 !rounded-button whitespace-nowrap">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Property 2 -->
+                        <div class="property-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://readdy.ai/api/search-image?query=luxury%20penthouse%20interior%20with%20floor%20to%20ceiling%20windows%2C%20city%20skyline%20view%20at%20night%2C%20modern%20minimalist%20design%2C%20dark%20tones%2C%20professional%20real%20estate%20photography&width=600&height=400&seq=11&orientation=landscape" alt="Modern Penthouse" class="w-full h-full object-cover object-top">
+                                <div class="absolute top-4 right-4 bg-black text-primary px-3 py-1 rounded-full text-sm font-semibold border border-primary">New</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-xl font-semibold heading-font">Skyline Penthouse</h3>
+                                    <span class="text-white font-bold">$4,200,000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-4">Manhattan, New York</p>
+                                
+                                <div class="flex justify-between text-sm text-gray-300 mb-6">
+                                    <div class="flex items-center">
+                                        <i class="ri-home-line mr-2 text-primary"></i>
+                                        <span>4,200 sq ft</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="ri-hotel-bed-line mr-2 text-primary"></i>
+                                        <span>3 Beds</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="ri-shower-line mr-2 text-primary"></i>
+                                        <span>3.5 Baths</span>
+                                    </div>
+                                </div>
+                                
+                                <button class="w-full border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 py-2 !rounded-button whitespace-nowrap">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Property 3 -->
+                        <div class="property-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://readdy.ai/api/search-image?query=luxury%20waterfront%20villa%20with%20private%20beach%2C%20mediterranean%20style%2C%20evening%20sunset%2C%20palm%20trees%2C%20professional%20real%20estate%20photography%2C%20dark%20moody%20tones&width=600&height=400&seq=12&orientation=landscape" alt="Waterfront Villa" class="w-full h-full object-cover object-top">
+                                <div class="absolute top-4 right-4 bg-primary text-black px-3 py-1 rounded-full text-sm font-semibold">Featured</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-xl font-semibold heading-font">Mediterranean Villa</h3>
+                                    <span class="text-white font-bold">$12,800,000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-4">Palm Beach, Florida</p>
+                                
+                                <div class="flex justify-between text-sm text-gray-300 mb-6">
+                                    <div class="flex items-center">
+                                        <i class="ri-home-line mr-2 text-primary"></i>
+                                        <span>10,800 sq ft</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="ri-hotel-bed-line mr-2 text-primary"></i>
+                                        <span>7 Beds</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="ri-shower-line mr-2 text-primary"></i>
+                                        <span>9 Baths</span>
+                                    </div>
+                                </div>
+                                
+                                <button class="w-full border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 py-2 !rounded-button whitespace-nowrap">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Property 4 -->
+                        <div class="property-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://readdy.ai/api/search-image?query=luxury%20waterfront%20villa%20with%20private%20beach%2C%20mediterranean%20style%2C%20evening%20sunset%2C%20palm%20trees%2C%20professional%20real%20estate%20photography%2C%20dark%20moody%20tones&width=600&height=400&seq=12&orientation=landscape" alt="Waterfront Villa" class="w-full h-full object-cover object-top">
+                                <div class="absolute top-4 right-4 bg-black text-primary px-3 py-1 rounded-full text-sm font-semibold border border-primary">Reduced</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-xl font-semibold heading-font">Mountain Ranch</h3>
+                                    <span class="text-white font-bold">$6,750,000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-4">Aspen, Colorado</p>
+                                
+                                <div class="flex justify-between text-sm text-gray-300 mb-6">
+                                    <div class="flex items-center">
+                                        <i class="ri-home-line mr-2 text-primary"></i>
+                                        <span>7,200 sq ft</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="ri-hotel-bed-line mr-2 text-primary"></i>
+                                        <span>5 Beds</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="ri-shower-line mr-2 text-primary"></i>
+                                        <span>6 Baths</span>
+                                    </div>
+                                </div>
+                                
+                                <button class="w-full border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 py-2 !rounded-button whitespace-nowrap">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Property 5 -->
+                        <div class="property-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://readdy.ai/api/search-image?query=luxury%20waterfront%20villa%20with%20private%20beach%2C%20mediterranean%20style%2C%20evening%20sunset%2C%20palm%20trees%2C%20professional%20real%20estate%20photography%2C%20dark%20moody%20tones&width=600&height=400&seq=12&orientation=landscape" alt="Waterfront Villa" class="w-full h-full object-cover object-top">
+                                <div class="absolute top-4 right-4 bg-primary text-black px-3 py-1 rounded-full text-sm font-semibold">Just Listed</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-xl font-semibold heading-font">Urban Townhouse</h3>
+                                    <span class="text-white font-bold">$3,950,000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-4">Brooklyn, New York</p>
+                                
+                                <div class="flex justify-between text-sm text-gray-300 mb-6">
+                                    <div class="flex items-center">
+                                        <i class="ri-home-line mr-2 text-primary"></i>
+                                        <span>3,800 sq ft</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="ri-hotel-bed-line mr-2 text-primary"></i>
+                                        <span>4 Beds</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="ri-shower-line mr-2 text-primary"></i>
+                                        <span>3.5 Baths</span>
+                                    </div>
+                                </div>
+                                
+                                <button class="w-full border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 py-2 !rounded-button whitespace-nowrap">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Property 6 -->
+                        <div class="property-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300">
+                            <div class="relative h-64 overflow-hidden">
+                                <img src="https://readdy.ai/api/search-image?query=luxury%20waterfront%20villa%20with%20private%20beach%2C%20mediterranean%20style%2C%20evening%20sunset%2C%20palm%20trees%2C%20professional%20real%20estate%20photography%2C%20dark%20moody%20tones&width=600&height=400&seq=12&orientation=landscape" alt="Waterfront Villa" class="w-full h-full object-cover object-top">
+                                <div class="absolute top-4 right-4 bg-black text-primary px-3 py-1 rounded-full text-sm font-semibold border border-primary">Open House</div>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-xl font-semibold heading-font">Beachfront Retreat</h3>
+                                    <span class="text-white font-bold">$9,250,000</span>
+                                </div>
+                                <p class="text-gray-400 text-sm mb-4">Malibu, California</p>
+                                
+                                <div class="flex justify-between text-sm text-gray-300 mb-6">
+                                    <div class="flex items-center">
+                                        <i class="ri-home-line mr-2 text-primary"></i>
+                                        <span>6,500 sq ft</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="ri-hotel-bed-line mr-2 text-primary"></i>
+                                        <span>5 Beds</span>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <i class="ri-shower-line mr-2 text-primary"></i>
+                                        <span>6 Baths</span>
+                                    </div>
+                                </div>
+                                
+                                <button class="w-full border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 py-2 !rounded-button whitespace-nowrap">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="flex justify-center mt-12">
+                        <nav class="flex items-center space-x-2">
+                            <button class="w-10 h-10 flex items-center justify-center border border-primary text-primary rounded hover:bg-primary hover:text-black transition-colors duration-300">
+                                                      <i class="ri-arrow-left-line"></i>
+                            </button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-primary bg-primary text-black rounded hover:bg-opacity-90 transition-colors duration-300">1</button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-primary text-primary rounded hover:bg-primary hover:text-black transition-colors duration-300">2</button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-primary text-primary rounded hover:bg-primary hover:text-black transition-colors duration-300">3</button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-primary text-primary rounded hover:bg-primary hover:text-black transition-colors duration-300">4</button>
+                            <span class="text-gray-400">...</span>
+                            <button class="w-10 h-10 flex items-center justify-center border border-primary text-primary rounded hover:bg-primary hover:text-black transition-colors duration-300">8</button>
+                            <button class="w-10 h-10 flex items-center justify-center border border-primary text-primary rounded hover:bg-primary hover:text-black transition-colors duration-300">
+                                <i class="ri-arrow-right-line"></i>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-black border-t border-primary border-opacity-20">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-black border border-primary border-opacity-20 rounded-lg p-8 md:p-12">
+                <div class="text-center">
+                    <h3 class="text-2xl md:text-3xl font-bold heading-font mb-4">Get Exclusive Property Updates</h3>
+                    <p class="text-gray-400 mb-8">Subscribe to our newsletter to receive the latest luxury property listings and market insights.</p>
+                </div>
+                <form class="flex flex-col md:flex-row gap-4">
+                    <input type="email" placeholder="Your email address" class="flex-1 bg-black border border-primary text-white px-4 py-3 rounded search-input">
+                    <button type="submit" class="bg-primary text-black font-semibold px-6 py-3 !rounded-button hover:bg-opacity-90 transition-all duration-300 whitespace-nowrap">
+                        Subscribe Now
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile filter toggle
+            const mobileFilterButton = document.getElementById('mobileFilterButton');
+            const filterSidebar = document.getElementById('filterSidebar');
+            const closeFilterButton = filterSidebar.querySelector('button');
+            
+            if (mobileFilterButton && filterSidebar) {
+                mobileFilterButton.addEventListener('click', function() {
+                    filterSidebar.classList.toggle('hidden');
+                    document.body.style.overflow = filterSidebar.classList.contains('hidden') ? 'auto' : 'hidden';
+                });
+                
+                closeFilterButton.addEventListener('click', function() {
+                    filterSidebar.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                });
+            }
+            
+            // Checkbox functionality
+            const checkboxes = document.querySelectorAll('input[type="checkbox"].hidden');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const checkmark = this.nextElementSibling;
+                    if (this.checked) {
+                        checkmark.classList.add('bg-primary');
+                        checkmark.querySelector('i').classList.remove('hidden');
+                    } else {
+                        checkmark.classList.remove('bg-primary');
+                        checkmark.querySelector('i').classList.add('hidden');
+                    }
+                });
+            });
+            
+            // Property card hover effects
+            const propertyCards = document.querySelectorAll('.property-card');
+            propertyCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+                
+                // Click handler for View Details buttons
+                const viewDetailsBtn = card.querySelector('button');
+                if (viewDetailsBtn) {
+                    viewDetailsBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const propertyName = card.querySelector('h3').textContent;
+                        alert('Viewing details for: ' + propertyName);
+                        // In a real app, this would navigate to the property detail page
+                    });
+                }
+            });
+            
+            // Range slider functionality
+            const rangeSliders = document.querySelectorAll('input[type="range"]');
+            rangeSliders.forEach(slider => {
+                const minInput = slider.parentElement.querySelector('input[type="number"]:first-of-type');
+                const maxInput = slider.parentElement.querySelector('input[type="number"]:last-of-type');
+                
+                if (minInput && maxInput) {
+                    slider.addEventListener('input', function() {
+                        if (this.value < minInput.value) {
+                            minInput.value = this.value;
+                        }
+                        if (this.value > maxInput.value) {
+                            maxInput.value = this.value;
+                        }
+                    });
+                    
+                    minInput.addEventListener('change', function() {
+                        if (parseInt(this.value) < parseInt(this.min)) {
+                            this.value = this.min;
+                        }
+                        if (parseInt(this.value) > parseInt(slider.value)) {
+                            slider.value = this.value;
+                        }
+                    });
+                    
+                    maxInput.addEventListener('change', function() {
+                        if (parseInt(this.value) > parseInt(this.max)) {
+                            this.value = this.max;
+                        }
+                        if (parseInt(this.value) < parseInt(slider.value)) {
+                            slider.value = this.value;
+                        }
+                    });
+                }
+            });
+            
+            // Pagination button active state
+            const paginationButtons = document.querySelectorAll('.flex.space-x-2 button');
+            paginationButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    paginationButtons.forEach(btn => {
+                        btn.classList.remove('bg-primary', 'text-black');
+                        btn.classList.add('text-primary');
+                    });
+                    if (!this.querySelector('i')) {
+                        this.classList.add('bg-primary', 'text-black');
+                        this.classList.remove('text-primary');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

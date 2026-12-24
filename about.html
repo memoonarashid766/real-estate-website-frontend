@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Properties - About Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#006400',secondary:'#004d00'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #006400;
+            font-family: 'Poppins', sans-serif;
+        }
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            z-index: 1;
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+        .timeline-dot {
+            position: relative;
+            z-index: 2;
+        }
+        .value-card:hover {
+            box-shadow: 0 0 15px rgba(0, 100, 0, 0.3);
+            transform: translateY(-5px);
+        }
+        .team-card:hover .team-image {
+            transform: scale(1.05);
+        }
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.4) 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-95 border-b border-primary border-opacity-20">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-2xl font-['Pacifico'] text-primary">AR Properties</a>
+                
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Home</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Properties</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Services</a>
+                    <a href="#" class="text-primary hover:text-white transition-colors duration-300">About</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:flex items-center px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button whitespace-nowrap">
+                        <i class="ri-user-line mr-2"></i> Sign In
+                    </button>
+                    <button class="md:hidden w-10 h-10 flex items-center justify-center text-primary">
+                        <i class="ri-menu-line text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=luxury%20real%20estate%20office%20exterior%2C%20modern%20architecture%2C%20night%20time%2C%20green%20lighting%20accents%2C%20professional%20photography&width=1920&height=600&seq=23&orientation=landscape');">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center">
+                <h1 class="text-white text-4xl md:text-5xl lg:text-6xl font-bold heading-font mb-4">Redefining <span class="text-primary">Luxury</span> Real Estate</h1>
+                <p class="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto">For nearly two decades, AR Properties has set the standard for exceptional service in the world's most exclusive markets.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="py-16 bg-black">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold heading-font mb-6">Our <span class="text-primary">Story</span></h2>
+                    <p class="text-gray-400 mb-6">Founded in 2005 by Alexander Roth, AR Properties began as a boutique firm specializing in Manhattan's most prestigious addresses. What started as a one-person operation has grown into an international luxury real estate brand with offices in New York, Los Angeles, Miami, and London.</p>
+                    <p class="text-gray-400 mb-6">Our success stems from an unwavering commitment to discretion, market expertise, and personalized service. While we've expanded globally, we maintain the same attention to detail and client focus that defined our early years.</p>
+                    <p class="text-gray-400">Today, we represent discerning clients in over 20 luxury markets worldwide, consistently ranking among the top-performing brokerages for high-value transactions.</p>
+                </div>
+                <div class="relative h-96 rounded-lg overflow-hidden border border-primary border-opacity-20">
+                    <img src="https://readdy.ai/api/search-image?query=founder%20of%20luxury%20real%20estate%20company%2C%20professional%20portrait%2C%20dark%20suit%2C%20serious%20expression%2C%20green%20background%20accents&width=800&height=600&seq=24&orientation=portrait" alt="Alexander Roth, Founder" class="w-full h-full object-cover">
+                    <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black to-transparent">
+                        <p class="text-white font-semibold">Alexander Roth</p>
+                        <p class="text-primary text-sm">Founder & CEO</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="py-16 bg-black bg-opacity-95">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Our <span class="text-primary">Journey</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Key milestones in our pursuit of real estate excellence</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="relative">
+                    <!-- Timeline Items -->
+                    <div class="space-y-12">
+                        <!-- 2005 -->
+                        <div class="timeline-item relative pl-12 md:pl-0 md:grid md:grid-cols-5 gap-8">
+                            <div class="hidden md:block md:text-right pr-8 pt-1">
+                                <span class="text-primary font-bold text-lg">2005</span>
+                            </div>
+                            <div class="timeline-dot hidden md:flex w-8 h-8 bg-primary rounded-full items-center justify-center mx-auto">
+                                <span class="text-black font-bold">1</span>
+                            </div>
+                            <div class="md:col-span-3 bg-black border border-primary border-opacity-20 rounded-lg p-6">
+                                <h3 class="text-xl font-semibold heading-font mb-2">Founding of AR Properties</h3>
+                                <p class="text-gray-400">Alexander Roth establishes AR Properties as a boutique luxury real estate firm in Manhattan, focusing on ultra-high-net-worth clients.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2010 -->
+                        <div class="timeline-item relative pl-12 md:pl-0 md:grid md:grid-cols-5 gap-8">
+                            <div class="hidden md:block md:text-right pr-8 pt-1">
+                                <span class="text-primary font-bold text-lg">2010</span>
+                            </div>
+                            <div class="timeline-dot hidden md:flex w-8 h-8 bg-primary rounded-full items-center justify-center mx-auto">
+                                <span class="text-black font-bold">2</span>
+                            </div>
+                            <div class="md:col-span-3 bg-black border border-primary border-opacity-20 rounded-lg p-6">
+                                <h3 class="text-xl font-semibold heading-font mb-2">First Billion-Dollar Year</h3>
+                                <p class="text-gray-400">The firm closes over $1.2 billion in transactions, establishing itself as a leader in New York luxury real estate.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2014 -->
+                        <div class="timeline-item relative pl-12 md:pl-0 md:grid md:grid-cols-5 gap-8">
+                            <div class="hidden md:block md:text-right pr-8 pt-1">
+                                <span class="text-primary font-bold text-lg">2014</span>
+                            </div>
+                            <div class="timeline-dot hidden md:flex w-8 h-8 bg-primary rounded-full items-center justify-center mx-auto">
+                                <span class="text-black font-bold">3</span>
+                            </div>
+                            <div class="md:col-span-3 bg-black border border-primary border-opacity-20 rounded-lg p-6">
+                                <h3 class="text-xl font-semibold heading-font mb-2">West Coast Expansion</h3>
+                                <p class="text-gray-400">Opening of our Beverly Hills office marks our entry into California luxury markets.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2018 -->
+                        <div class="timeline-item relative pl-12 md:pl-0 md:grid md:grid-cols-5 gap-8">
+                            <div class="hidden md:block md:text-right pr-8 pt-1">
+                                <span class="text-primary font-bold text-lg">2018</span>
+                            </div>
+                            <div class="timeline-dot hidden md:flex w-8 h-8 bg-primary rounded-full items-center justify-center mx-auto">
+                                <span class="text-black font-bold">4</span>
+                            </div>
+                            <div class="md:col-span-3 bg-black border border-primary border-opacity-20 rounded-lg p-6">
+                                <h3 class="text-xl font-semibold heading-font mb-2">Global Network Established</h3>
+                                <p class="text-gray-400">Partnerships with top brokerages in London, Paris, and Hong Kong create our international referral network.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2023 -->
+                        <div class="timeline-item relative pl-12 md:pl-0 md:grid md:grid-cols-5 gap-8">
+                            <div class="hidden md:block md:text-right pr-8 pt-1">
+                                <span class="text-primary font-bold text-lg">2023</span>
+                            </div>
+                            <div class="timeline-dot hidden md:flex w-8 h-8 bg-primary rounded-full items-center justify-center mx-auto">
+                                <span class="text-black font-bold">5</span>
+                            </div>
+                            <div class="md:col-span-3 bg-black border border-primary border-opacity-20 rounded-lg p-6">
+                                <h3 class="text-xl font-semibold heading-font mb-2">Record-Breaking Year</h3>
+                                <p class="text-gray-400">$4.8 billion in closed transactions, including three of the year's top five most expensive home sales in New York.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values -->
+    <section class="py-16 bg-black">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Our <span class="text-primary">Values</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">The principles that guide every client relationship and transaction</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Value 1 -->
+                <div class="value-card bg-black border border-primary border-opacity-20 rounded-lg p-8 transition-all duration-300">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-shield-keyhole-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Discretion</h3>
+                    <p class="text-gray-400">Client confidentiality is paramount. We implement strict privacy protocols for high-profile individuals and sensitive transactions.</p>
+                </div>
+                
+                <!-- Value 2 -->
+                <div class="value-card bg-black border border-primary border-opacity-20 rounded-lg p-8 transition-all duration-300">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-star-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Excellence</h3>
+                    <p class="text-gray-400">We pursue perfection in every detail, from property presentation to negotiation strategies and closing processes.</p>
+                </div>
+                
+                <!-- Value 3 -->
+                <div class="value-card bg-black border border-primary border-opacity-20 rounded-lg p-8 transition-all duration-300">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-user-heart-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Client Focus</h3>
+                    <p class="text-gray-400">Your objectives become our priorities. We tailor our approach to your unique needs and preferences.</p>
+                </div>
+                
+                <!-- Value 4 -->
+                <div class="value-card bg-black border border-primary border-opacity-20 rounded-lg p-8 transition-all duration-300">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-global-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Global Perspective</h3>
+                    <p class="text-gray-400">With expertise in international markets, we provide insights that transcend local boundaries.</p>
+                </div>
+                
+                <!-- Value 5 -->
+                <div class="value-card bg-black border border-primary border-opacity-20 rounded-lg p-8 transition-all duration-300">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-lightbulb-flash-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Innovation</h3>
+                    <p class="text-gray-400">We leverage cutting-edge technology and marketing strategies to achieve superior results.</p>
+                </div>
+                
+                <!-- Value 6 -->
+                <div class="value-card bg-black border border-primary border-opacity-20 rounded-lg p-8 transition-all duration-300">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-hand-coin-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Integrity</h3>
+                    <p class="text-gray-400">Honest advice and transparent dealings form the foundation of every client relationship.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 bg-black bg-opacity-95">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Leadership <span class="text-primary">Team</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Our executive team brings decades of combined experience in luxury real estate</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Team Member 1 -->
+                <div class="team-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=professional%20male%20executive%2C%20luxury%20real%20estate%20CEO%2C%20dark%20suit%2C%20serious%20expression%2C%20green%20background%20accents&width=600&height=400&seq=25&orientation=portrait" alt="Alexander Roth" class="w-full h-full object-cover team-image transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold heading-font">Alexander Roth</h3>
+                        <p class="text-primary mb-3">Founder & CEO</p>
+                        <p class="text-gray-400 text-sm mb-4">20+ years in luxury real estate. Specializes in ultra-high-net-worth clients.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                                <i class="ri-linkedin-fill"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                                <i class="ri-mail-line"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="team-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=professional%20female%20executive%2C%20luxury%20real%20estate%2C%20elegant%20business%20attire%2C%20confident%20expression%2C%20green%20background%20accents&width=600&height=400&seq=26&orientation=portrait" alt="Sarah Kensington" class="w-full h-full object-cover team-image transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold heading-font">Sarah Kensington</h3>
+                        <p class="text-primary mb-3">President</p>
+                        <p class="text-gray-400 text-sm mb-4">Former Wall Street analyst specializing in high-value property investments.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                                <i class="ri-linkedin-fill"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                                <i class="ri-mail-line"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="team-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=professional%20male%20executive%2C%20luxury%20real%20estate%2C%20modern%20business%20attire%2C%20friendly%20expression%2C%20green%20background%20accents&width=600&height=400&seq=27&orientation=portrait" alt="Michael Chen" class="w-full h-full object-cover team-image transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold heading-font">Michael Chen</h3>
+                        <p class="text-primary mb-3">Chief Investment Officer</p>
+                        <p class="text-gray-400 text-sm mb-4">Expert in global real estate markets and portfolio strategy.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                                <i class="ri-linkedin-fill"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                                <i class="ri-mail-line"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 4 -->
+                <div class="team-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=professional%20female%20executive%2C%20luxury%20real%20estate%2C%20elegant%20dress%2C%20serious%20expression%2C%20green%20background%20accents&width=600&height=400&seq=28&orientation=portrait" alt="Olivia Bennett" class="w-full h-full object-cover team-image transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold heading-font">Olivia Bennett</h3>
+                        <p class="text-primary mb-3">Director of Private Client Services</p>
+                        <p class="text-gray-400 text-sm mb-4">Specializes in discreet transactions for high-profile clients.</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                                <i class="ri-linkedin-fill"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">
+                                <i class="ri-mail-line"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-black relative">
+        <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://readdy.ai/api/search-image?query=luxury%20real%20estate%20agent%20shaking%20hands%20with%20client%2C%20modern%20office%2C%20professional%20meeting%2C%20dark%20elegant%20tones&width=1920&height=600&seq=29&orientation=landscape');"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold heading-font mb-6">Experience the AR Properties <span class="text-primary">Difference</span></h2>
+                <p class="text-gray-300 text-lg mb-8">Connect with our team to discuss your luxury real estate needs.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-primary text-black font-semibold px-8 py-3 !rounded-button hover:bg-opacity-90 transition-all duration-300 whitespace-nowrap">
+                        Schedule Consultation
+                    </button>
+                    <button class="border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 font-semibold px-8 py-3 !rounded-button whitespace-nowrap">
+                        Meet Our Team
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuButton = document.querySelector('header .md\\:hidden');
+            const nav = document.querySelector('header nav');
+            
+            if (mobileMenuButton && nav) {
+                mobileMenuButton.addEventListener('click', function() {
+                    nav.classList.toggle('hidden');
+                    document.body.style.overflow = nav.classList.contains('hidden') ? 'auto' : 'hidden';
+                });
+            }
+
+            // Team card hover effects
+            const teamCards = document.querySelectorAll('.team-card');
+            teamCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+
+            // CTA button interactions
+            const ctaButtons = document.querySelectorAll('.bg-primary, .border-primary');
+            ctaButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Thank you for your interest! A representative will contact you shortly.');
+                });
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

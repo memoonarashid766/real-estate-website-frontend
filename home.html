@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Properties - Luxury Real Estate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#006400',secondary:'#004d00'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #006400;
+            font-family: 'Poppins', sans-serif;
+        }
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .property-card:hover {
+            box-shadow: 0 0 15px rgba(0, 100, 0, 0.3);
+            transform: translateY(-5px);
+        }
+        .search-input:focus {
+            border-color: #006400;
+            box-shadow: 0 0 0 2px rgba(0, 100, 0, 0.2);
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .custom-checkbox {
+            position: relative;
+            padding-left: 30px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .custom-checkbox input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 20px;
+            width: 20px;
+            border: 1px solid #006400;
+            background-color: transparent;
+            border-radius: 4px;
+        }
+        .custom-checkbox:hover input ~ .checkmark {
+            background-color: rgba(0, 100, 0, 0.1);
+        }
+        .custom-checkbox input:checked ~ .checkmark {
+            background-color: #006400;
+        }
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+        .custom-checkbox input:checked ~ .checkmark:after {
+            display: block;
+        }
+        .custom-checkbox .checkmark:after {
+            left: 7px;
+            top: 3px;
+            width: 6px;
+            height: 12px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        .custom-range {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 4px;
+            background: #333;
+            border-radius: 5px;
+            outline: none;
+        }
+        .custom-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #006400;
+            cursor: pointer;
+        }
+        .custom-range::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #006400;
+            cursor: pointer;
+            border: none;
+        }
+        .custom-switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 24px;
+        }
+        .custom-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .switch-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #333;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .switch-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .switch-slider {
+            background-color: #006400;
+        }
+        input:checked + .switch-slider:before {
+            transform: translateX(24px);
+        }
+        .tab-button {
+            border: 1px solid #006400;
+            color: #006400;
+            background-color: transparent;
+        }
+        .tab-button.active {
+            background-color: #006400;
+            color: #000;
+        }
+        .property-detail-tabs .tab-button {
+            border-bottom: 2px solid transparent;
+            border-radius: 0;
+        }
+        .property-detail-tabs .tab-button.active {
+            border-bottom: 2px solid #006400;
+            background-color: transparent;
+            color: #006400;
+            font-weight: 600;
+        }
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.4) 100%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-95 border-b border-primary border-opacity-20">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-2xl font-['Pacifico'] text-primary">AR Properties</a>
+                
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href=home.html class="text-primary hover:text-white transition-colors duration-300">Home</a>
+                    <a href=properties.html class="text-primary hover:text-white transition-colors duration-300">Properties</a>
+                    <a href=services.html class="text-primary hover:text-white transition-colors duration-300">Services</a>
+                    <a href= about.html class="text-primary hover:text-white transition-colors duration-300">About</a>
+                    <a href=contact.html class="text-primary hover:text-white transition-colors duration-300">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:flex items-center px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button whitespace-nowrap">
+                        <i class="ri-user-line mr-2"></i> Sign In
+                    </button>
+                    <button class="md:hidden w-10 h-10 flex items-center justify-center text-primary">
+                        <i class="ri-menu-line text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen pt-16 overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=luxury%20modern%20mansion%20at%20night%20with%20swimming%20pool%20and%20beautiful%20lighting%2C%20dramatic%20architecture%2C%20black%20and%20dark%20green%20color%20scheme%2C%20ultra%20high-end%20real%20estate%20photography%2C%20professional%20lighting%2C%20cinematic%2C%20dark%20mood&width=1920&height=1080&seq=1&orientation=landscape');">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 h-full flex items-center">
+            <div class="w-full max-w-2xl relative z-10">
+                <h1 class="text-white text-4xl md:text-5xl lg:text-6xl font-bold heading-font mb-4">Discover Extraordinary <span class="text-primary">Luxury</span> Properties</h1>
+                <p class="text-gray-300 text-lg md:text-xl mb-8">Experience unparalleled elegance and sophistication with AR Properties, where exceptional homes meet discerning clients.</p>
+                
+                <div class="bg-black bg-opacity-70 p-6 rounded-lg">
+                    <div class="flex flex-col md:flex-row gap-4 mb-4">
+                        <div class="flex-1">
+                            <label class="block text-primary text-sm mb-2">Location</label>
+                            <div class="relative">
+                                <input type="text" placeholder="Enter location" class="w-full bg-black border border-primary text-white px-4 py-3 rounded search-input">
+                                <div class="absolute right-3 top-1/2 transform -translate-y-1/2 w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-map-pin-line text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-primary text-sm mb-2">Property Type</label>
+                            <div class="relative">
+                                <select class="w-full bg-black border border-primary text-white px-4 py-3 rounded appearance-none search-input pr-8">
+                                    <option value="">All Properties</option>
+                                    <option value="house">Luxury Houses</option>
+                                    <option value="apartment">Premium Apartments</option>
+                                    <option value="villa">Exclusive Villas</option>
+                                    <option value="penthouse">Penthouses</option>
+                                </select>
+                                <div class="absolute right-3 top-1/2 transform -translate-y-1/2 w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-arrow-down-s-line text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row gap-4 mb-6">
+                        <div class="flex-1">
+                            <label class="block text-primary text-sm mb-2">Price Range</label>
+                            <div class="relative">
+                                <select class="w-full bg-black border border-primary text-white px-4 py-3 rounded appearance-none search-input pr-8">
+                                    <option value="">Any Price</option>
+                                    <option value="1">$500k - $1M</option>
+                                    <option value="2">$1M - $5M</option>
+                                    <option value="3">$5M - $10M</option>
+                                    <option value="4">$10M+</option>
+                                </select>
+                                <div class="absolute right-3 top-1/2 transform -translate-y-1/2 w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-arrow-down-s-line text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-primary text-sm mb-2">Bedrooms</label>
+                            <div class="relative">
+                                <select class="w-full bg-black border border-primary text-white px-4 py-3 rounded appearance-none search-input pr-8">
+                                    <option value="">Any</option>
+                                    <option value="1">1+</option>
+                                    <option value="2">2+</option>
+                                    <option value="3">3+</option>
+                                    <option value="4">4+</option>
+                                    <option value="5">5+</option>
+                                </select>
+                                <div class="absolute right-3 top-1/2 transform -translate-y-1/2 w-6 h-6 flex items-center justify-center">
+                                    <i class="ri-arrow-down-s-line text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-primary text-black font-semibold py-3 px-6 !rounded-button hover:bg-opacity-90 transition-all duration-300 whitespace-nowrap">
+                        <i class="ri-search-line mr-2"></i> Search Properties
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="py-16 bg-black">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Featured <span class="text-primary">Properties</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Discover our handpicked selection of the most prestigious and exclusive properties currently available in our portfolio.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Property 1 -->
+                <div class="property-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=modern%20luxury%20mansion%20exterior%20with%20infinity%20pool%20at%20night%2C%20dramatic%20lighting%2C%20architectural%20masterpiece%2C%20professional%20real%20estate%20photography%2C%20ultra%20high-end%20property&width=600&height=400&seq=2&orientation=landscape" alt="Luxury Villa" class="w-full h-full object-cover object-top">
+                        <div class="absolute top-4 right-4 bg-primary text-black px-3 py-1 rounded-full text-sm font-semibold">Featured</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold heading-font">Oceanfront Estate</h3>
+                            <span class="text-white font-bold">$8,500,000</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Beverly Hills, California</p>
+                        
+                        <div class="flex justify-between text-sm text-gray-300 mb-6">
+                            <div class="flex items-center">
+                                <i class="ri-home-line mr-2 text-primary"></i>
+                                <span>8,500 sq ft</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="ri-hotel-bed-line mr-2 text-primary"></i>
+                                <span>6 Beds</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="ri-shower-line mr-2 text-primary"></i>
+                                <span>8 Baths</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 py-2 !rounded-button whitespace-nowrap">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Property 2 -->
+                <div class="property-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=luxury%20penthouse%20interior%20with%20floor%20to%20ceiling%20windows%2C%20city%20skyline%20view%20at%20night%2C%20modern%20minimalist%20design%2C%20dark%20tones%2C%20professional%20real%20estate%20photography&width=600&height=400&seq=3&orientation=landscape" alt="Modern Penthouse" class="w-full h-full object-cover object-top">
+                        <div class="absolute top-4 right-4 bg-black text-primary px-3 py-1 rounded-full text-sm font-semibold border border-primary">New</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold heading-font">Skyline Penthouse</h3>
+                            <span class="text-white font-bold">$4,200,000</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Manhattan, New York</p>
+                        
+                        <div class="flex justify-between text-sm text-gray-300 mb-6">
+                            <div class="flex items-center">
+                                <i class="ri-home-line mr-2 text-primary"></i>
+                                <span>4,200 sq ft</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="ri-hotel-bed-line mr-2 text-primary"></i>
+                                <span>3 Beds</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="ri-shower-line mr-2 text-primary"></i>
+                                <span>3.5 Baths</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 py-2 !rounded-button whitespace-nowrap">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Property 3 -->
+                <div class="property-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://readdy.ai/api/search-image?query=luxury%20waterfront%20villa%20with%20private%20beach%2C%20mediterranean%20style%2C%20evening%20sunset%2C%20palm%20trees%2C%20professional%20real%20estate%20photography%2C%20dark%20moody%20tones&width=600&height=400&seq=4&orientation=landscape" alt="Waterfront Villa" class="w-full h-full object-cover object-top">
+                        <div class="absolute top-4 right-4 bg-primary text-black px-3 py-1 rounded-full text-sm font-semibold">Featured</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-semibold heading-font">Mediterranean Villa</h3>
+                            <span class="text-white font-bold">$12,800,000</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Palm Beach, Florida</p>
+                        
+                        <div class="flex justify-between text-sm text-gray-300 mb-6">
+                            <div class="flex items-center">
+                                <i class="ri-home-line mr-2 text-primary"></i>
+                                <span>10,800 sq ft</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="ri-hotel-bed-line mr-2 text-primary"></i>
+                                <span>7 Beds</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="ri-shower-line mr-2 text-primary"></i>
+                                <span>9 Baths</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 py-2 !rounded-button whitespace-nowrap">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-transparent border-2 border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 px-8 py-3 font-semibold !rounded-button whitespace-nowrap">
+                    View All Properties
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 bg-black bg-opacity-95">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Why Choose <span class="text-primary">AR Properties</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">We are committed to providing exceptional service and unparalleled expertise in luxury real estate.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-black p-6 border border-primary border-opacity-20 rounded-lg text-center">
+                    <div class="w-16 h-16 bg-black border border-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-award-line text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 heading-font">Premium Portfolio</h3>
+                    <p class="text-gray-400">Access to the most exclusive properties not available on the open market.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-black p-6 border border-primary border-opacity-20 rounded-lg text-center">
+                    <div class="w-16 h-16 bg-black border border-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-user-star-line text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 heading-font">Expert Advisors</h3>
+                    <p class="text-gray-400">Our team of seasoned professionals brings decades of industry expertise.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-black p-6 border border-primary border-opacity-20 rounded-lg text-center">
+                    <div class="w-16 h-16 bg-black border border-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-global-line text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 heading-font">Global Network</h3>
+                    <p class="text-gray-400">International reach with local expertise in the world's most desirable locations.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="bg-black p-6 border border-primary border-opacity-20 rounded-lg text-center">
+                    <div class="w-16 h-16 bg-black border border-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="ri-shield-check-line text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 heading-font">Discreet Service</h3>
+                    <p class="text-gray-400">Confidential transactions and personalized service for discerning clients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Locations -->
+    <section class="py-16 bg-black">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Featured <span class="text-primary">Locations</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Explore our exclusive properties in the world's most prestigious and sought-after locations.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Location 1 -->
+                <div class="relative h-80 rounded-lg overflow-hidden group">
+                    <img src="https://readdy.ai/api/search-image?query=new%20york%20city%20skyline%20at%20night%2C%20luxury%20real%20estate%2C%20dramatic%20lighting%2C%20dark%20moody%20tones%2C%20professional%20photography&width=600&height=500&seq=5&orientation=portrait" alt="New York" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="text-white text-2xl font-bold mb-2">New York</h3>
+                        <p class="text-gray-300 mb-3">42 Luxury Properties</p>
+                        <a href="#" class="inline-flex items-center text-primary hover:text-white transition-colors duration-300">
+                            Explore <i class="ri-arrow-right-line ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Location 2 -->
+                <div class="relative h-80 rounded-lg overflow-hidden group">
+                    <img src="https://readdy.ai/api/search-image?query=los%20angeles%20skyline%20at%20night%2C%20hollywood%20hills%2C%20luxury%20homes%2C%20dramatic%20lighting%2C%20dark%20moody%20tones%2C%20professional%20photography&width=600&height=500&seq=6&orientation=portrait" alt="Los Angeles" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="text-white text-2xl font-bold mb-2">Los Angeles</h3>
+                        <p class="text-gray-300 mb-3">38 Luxury Properties</p>
+                        <a href="#" class="inline-flex items-center text-primary hover:text-white transition-colors duration-300">
+                            Explore <i class="ri-arrow-right-line ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Location 3 -->
+                <div class="relative h-80 rounded-lg overflow-hidden group">
+                    <img src="https://readdy.ai/api/search-image?query=miami%20waterfront%20at%20night%2C%20luxury%20condos%2C%20yacht%20harbor%2C%20dramatic%20lighting%2C%20dark%20moody%20tones%2C%20professional%20photography&width=600&height=500&seq=7&orientation=portrait" alt="Miami" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <h3 class="text-white text-2xl font-bold mb-2">Miami</h3>
+                        <p class="text-gray-300 mb-3">29 Luxury Properties</p>
+                        <a href="#" class="inline-flex items-center text-primary hover:text-white transition-colors duration-300">
+                            Explore <i class="ri-arrow-right-line ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-black">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Client <span class="text-primary">Testimonials</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Hear what our distinguished clients have to say about their experience with AR Properties.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-black p-6 border border-primary border-opacity-20 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-primary">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">"AR Properties provided exceptional service in helping us find our dream home. Their attention to detail and understanding of our specific requirements was impressive."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+                            <span class="text-black font-bold">JD</span>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold">Jonathan Deveraux</h4>
+                            <p class="text-gray-400 text-sm">CEO, Global Ventures</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-black p-6 border border-primary border-opacity-20 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-primary">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">"The team at AR Properties went above and beyond to ensure our property was marketed to the right audience. Their global network and marketing strategy resulted in a sale well above our asking price."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+                            <span class="text-black font-bold">SL</span>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold">Sophia Lawson</h4>
+                            <p class="text-gray-400 text-sm">Art Collector</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-black p-6 border border-primary border-opacity-20 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="text-primary">
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                            <i class="ri-star-fill"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">"Discretion and professionalism are paramount in my line of work. AR Properties handled my property acquisition with the utmost confidentiality and efficiency. I couldn't be more pleased with the outcome."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+                            <span class="text-black font-bold">MR</span>
+                        </div>
+                        <div>
+                            <h4 class="text-white font-semibold">Marcus Richardson</h4>
+                            <p class="text-gray-400 text-sm">Film Producer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="py-16 bg-black relative">
+        <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://readdy.ai/api/search-image?query=luxury%20real%20estate%20office%20interior%2C%20dark%20elegant%20design%20with%20green%20accents%2C%20professional%20business%20environment%2C%20dramatic%20lighting%2C%20high-end%20furniture&width=1920&height=600&seq=8&orientation=landscape');"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold heading-font mb-6">Ready to Find Your Dream Property?</h2>
+                <p class="text-gray-300 text-lg mb-8">Schedule a consultation with one of our luxury real estate specialists to begin your journey to finding the perfect property.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-primary text-black font-semibold px-8 py-3 !rounded-button hover:bg-opacity-90 transition-all duration-300 whitespace-nowrap">
+                        Schedule Consultation
+                    </button>
+                    <button class="border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 font-semibold px-8 py-3 !rounded-button whitespace-nowrap">
+                        Browse Properties
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black pt-16 border-t border-primary border-opacity-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <h3 class="text-xl font-bold heading-font text-primary mb-6">AR Properties</h3>
+                    <p class="text-gray-400 mb-6">Specializing in luxury real estate for discerning clients worldwide since 2005.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 border border-primary rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-black transition-colors duration-300">
+                            <i class="ri-facebook-fill"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 border border-primary rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-black transition-colors duration-300">
+                            <i class="ri-twitter-x-fill"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 border border-primary rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-black transition-colors duration-300">
+                            <i class="ri-instagram-fill"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 border border-primary rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-black transition-colors duration-300">
+                            <i class="ri-linkedin-fill"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-xl font-bold heading-font text-primary mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">Properties</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">Testimonials</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-colors duration-300">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-xl font-bold heading-font text-primary mb-6">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <div class="w-6 h-6 flex items-center justify-center mr-3 mt-1">
+                                <i class="ri-map-pin-line text-primary"></i>
+                            </div>
+                            <span class="text-gray-400">1234 Park Avenue, New York, NY 10022, USA</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-6 h-6 flex items-center justify-center mr-3">
+                                <i class="ri-phone-line text-primary"></i>
+                            </div>
+                            <span class="text-gray-400">+1 (212) 555-7890</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-6 h-6 flex items-center justify-center mr-3">
+                                <i class="ri-mail-line text-primary"></i>
+                            </div>
+                            <span class="text-gray-400">info@arproperties.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <div class="w-6 h-6 flex items-center justify-center mr-3">
+                                <i class="ri-time-line text-primary"></i>
+                            </div>
+                            <span class="text-gray-400">Mon-Fri: 9AM-6PM, Sat: 10AM-4PM</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="text-xl font-bold heading-font text-primary mb-6">Newsletter</h3>
+                    <p class="text-gray-400 mb-4">Subscribe to receive updates on new properties and exclusive offers.</p>
+                    <form class="mb-4">
+                        <div class="flex">
+                            <input type="email" placeholder="Your email address" class="bg-black border border-primary text-white px-4 py-2 rounded-l w-full focus:outline-none">
+                            <button type="submit" class="bg-primary text-black px-4 py-2 rounded-r hover:bg-opacity-90 transition-colors duration-300">
+                                <i class="ri-send-plane-fill"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="flex items-center">
+                        <label class="custom-checkbox text-gray-400">
+                            <input type="checkbox">
+                            <span class="checkmark"></span>
+                            I agree to receive marketing communications
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="py-6 border-t border-primary border-opacity-20 text-center">
+                <p class="text-gray-500">&copy; 2025 AR Properties. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script id="navigationScript">
+        document.addEventListener('DOMContentLoaded', function() {
+            // More specific selector for the mobile menu button
+            const mobileMenuButton = document.querySelector('header .md\\:hidden');
+            const nav = document.querySelector('header nav');
+            
+            if (mobileMenuButton && nav) {
+                mobileMenuButton.addEventListener('click', function() {
+                    nav.classList.toggle('hidden');
+                    nav.classList.toggle('flex');
+                    nav.classList.toggle('flex-col');
+                    nav.classList.toggle('absolute');
+                    nav.classList.toggle('top-16');
+                    nav.classList.toggle('left-0');
+                    nav.classList.toggle('right-0');
+                    nav.classList.toggle('bg-black');
+                    nav.classList.toggle('p-4');
+                    nav.classList.toggle('z-50');
+                    nav.classList.toggle('border-b');
+                    nav.classList.toggle('border-primary');
+                    nav.classList.toggle('border-opacity-20');
+                });
+            } else {
+                console.error('Mobile menu button or navigation not found');
+            }
+        });
+    </script>
+
+    <script id="propertyCardScript">
+        document.addEventListener('DOMContentLoaded', function() {
+            const propertyCards = document.querySelectorAll('.property-card');
+            
+            propertyCards.forEach(card => {
+                // Add hover effects
+                card.addEventListener('mouseenter', function() {
+                    this.classList.add('shadow-lg');
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.classList.remove('shadow-lg');
+                });
+                
+                // Add click handler for the View Details button
+                const viewDetailsBtn = card.querySelector('button');
+                if (viewDetailsBtn) {
+                    viewDetailsBtn.addEventListener('click', function() {
+                        const propertyName = card.querySelector('h3').textContent;
+                        alert('You clicked to view details for: ' + propertyName);
+                        // In a real app, this would navigate to the property detail page
+                    });
+                }
+            });
+            
+            // Add click handler for "View All Properties" button
+            const viewAllBtn = document.querySelector('.mt-12 button');
+            if (viewAllBtn) {
+                viewAllBtn.addEventListener('click', function() {
+                    alert('You clicked to view all properties');
+                    // In a real app, this would navigate to the properties listing page
+                });
+            }
+        });
+    </script>
+
+    <script id="searchFormScript">
+        document.addEventListener('DOMContentLoaded', function() {
+            // More specific selector for the search button
+            const searchButton = document.querySelector('section button:contains("Search Properties")');
+            
+            // Use a different approach if the above selector doesn't work
+            if (!searchButton) {
+                const allButtons = document.querySelectorAll('button');
+                for (let btn of allButtons) {
+                    if (btn.textContent.includes('Search Properties')) {
+                        btn.addEventListener('click', function() {
+                            // Get values from search inputs
+                            const location = document.querySelector('select[placeholder="Select location"]')?.value || 'Any';
+                            const propertyType = document.querySelector('select option:checked')?.textContent || 'Any';
+                            alert(`Searching for properties in ${location} of type ${propertyType}`);
+                        });
+                    }
+                }
+            } else {
+                searchButton.addEventListener('click', function() {
+                    // In a real application, this would handle the search form submission
+                    alert('Search functionality would be implemented here.');
+                });
+            }
+            
+            // Add handler for newsletter form
+            const newsletterForm = document.querySelector('footer form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const emailInput = this.querySelector('input[type="email"]');
+                    if (emailInput && emailInput.value) {
+                        alert(`Thank you for subscribing with: ${emailInput.value}`);
+                        emailInput.value = '';
+                    } else {
+                        alert('Please enter a valid email address');
+                    }
+                });
+            }
+        });
+    </script>
+    
+    <!-- Fix for :contains selector which isn't standard -->
+    <script>
+        // Add a custom :contains selector implementation
+        if (!Element.prototype.matches) {
+            Element.prototype.matches = Element.prototype.msMatchesSelector || Element.prototype.webkitMatchesSelector;
+        }
+        
+        document.querySelectorAll = function(selector) {
+            if (selector.includes(':contains(')) {
+                const containsText = selector.match(/:contains\("([^"]+)"\)/)?.[1];
+                const baseSelector = selector.replace(/:contains\("[^"]+"\)/, '');
+                
+                if (containsText) {
+                    const elements = document.querySelectorAll(baseSelector);
+                    return Array.from(elements).filter(el => el.textContent.includes(containsText));
+                }
+            }
+            return document.querySelectorAll(selector);
+        };
+    </script>
+</body>
+</html>

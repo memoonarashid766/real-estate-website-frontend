@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Properties - Premium Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#006400',secondary:'#004d00'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #006400;
+            font-family: 'Poppins', sans-serif;
+        }
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .service-card:hover {
+            box-shadow: 0 0 15px rgba(0, 100, 0, 0.3);
+            transform: translateY(-5px);
+        }
+        .process-step::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            
+            z-index: 1;
+        }
+        .process-step:last-child::before {
+            display: none;
+        }
+        .process-dot {
+            position: relative;
+            z-index: 2;
+        }
+        .tab-button {
+            border: 1px solid #006400;
+            color: #006400;
+            background-color: transparent;
+        }
+        .tab-button.active {
+            
+            color: #000;
+        }
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.4) 100%);
+        }
+        .testimonial-card {
+            background: linear-gradient(145deg, rgba(0,0,0,0.8), rgba(0,100,0,0.1));
+        }
+           .process-step::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 100%;
+        
+        z-index: 1;
+    }
+    .process-step:last-child::before {
+        display: none;
+    }
+    .process-dot {
+        position: relative;
+        z-index: 2;
+    }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-95 border-b border-primary border-opacity-20">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-2xl font-['Pacifico'] text-primary">AR Properties</a>
+                
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Home</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Properties</a>
+                    <a href="#" class="text-primary hover:text-white transition-colors duration-300">Services</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">About</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:flex items-center px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button whitespace-nowrap">
+                        <i class="ri-user-line mr-2"></i> Sign In
+                    </button>
+                    <button class="md:hidden w-10 h-10 flex items-center justify-center text-primary">
+                        <i class="ri-menu-line text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Hero -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=luxury%20real%20estate%20office%20interior%2C%20dark%20wood%20and%20glass%20design%2C%20professional%20meeting%2C%20dramatic%20lighting%2C%20high-end%20furniture&width=1920&height=600&seq=16&orientation=landscape');">
+            <div class="absolute inset-0 bg-black bg-opacity-70"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center">
+                <h1 class="text-white text-4xl md:text-5xl lg:text-6xl font-bold heading-font mb-4">Premium <span class="text-primary">Services</span></h1>
+                <p class="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto">Experience unparalleled service with our comprehensive suite of luxury real estate solutions tailored to your unique needs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Services -->
+    <section class="py-16 bg-black">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Our <span class="text-primary">Services</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">We offer a complete range of high-end real estate services to meet the needs of our discerning clientele.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300 p-8">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-home-4-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Luxury Home Sales</h3>
+                    <p class="text-gray-400 mb-6">Our expert agents specialize in marketing and selling high-value properties with discretion and maximum return on investment.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Comprehensive market analysis</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Global marketing strategy</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Professional staging & photography</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="inline-flex items-center text-primary hover:text-white transition-colors duration-300">
+                        Learn More <i class="ri-arrow-right-line ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300 p-8">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-search-eye-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Property Acquisition</h3>
+                    <p class="text-gray-400 mb-6">We identify and secure exceptional properties that match your exact criteria from our exclusive network.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Off-market opportunities</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Thorough due diligence</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Strategic negotiation</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="inline-flex items-center text-primary hover:text-white transition-colors duration-300">
+                        Learn More <i class="ri-arrow-right-line ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300 p-8">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-building-2-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Investment Advisory</h3>
+                    <p class="text-gray-400 mb-6">Our market experts provide data-driven insights to help you build and manage a profitable real estate portfolio.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Market trend analysis</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">ROI projections</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Tax optimization strategies</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="inline-flex items-center text-primary hover:text-white transition-colors duration-300">
+                        Learn More <i class="ri-arrow-right-line ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300 p-8">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-global-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">International Relocation</h3>
+                    <p class="text-gray-400 mb-6">Seamless global relocation services with local expertise in the world's most desirable destinations.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Visa & immigration support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">School & area research</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Full concierge services</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="inline-flex items-center text-primary hover:text-white transition-colors duration-300">
+                        Learn More <i class="ri-arrow-right-line ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300 p-8">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-home-gear-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Property Management</h3>
+                    <p class="text-gray-400 mb-6">Comprehensive management solutions to maintain and enhance the value of your luxury properties.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Premium tenant placement</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Vendor & maintenance coordination</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Financial reporting</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="inline-flex items-center text-primary hover:text-white transition-colors duration-300">
+                        Learn More <i class="ri-arrow-right-line ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300 p-8">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-shield-keyhole-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Private Client Services</h3>
+                    <p class="text-gray-400 mb-6">Discreet, white-glove service for high-profile individuals requiring absolute confidentiality.</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">NDA-protected transactions</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Anonymous ownership structures</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="ri-checkbox-circle-fill text-primary mt-1 mr-2"></i>
+                            <span class="text-gray-300">Security consultation</span>
+                        </li>
+                    </ul>
+                    <a href="#" class="inline-flex items-center text-primary hover:text-white transition-colors duration-300">
+                        Learn More <i class="ri-arrow-right-line ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Process Section -->
+<section class="py-16 bg-black bg-opacity-95">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Our <span class="text-primary">Process</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">A structured approach to ensure exceptional results at every stage of your real estate journey.</p>
+        </div>
+        
+        <div class="max-w-4xl mx-auto">
+            <div class="relative">
+                <!-- Process Steps -->
+                <div class="space-y-12">
+                    <!-- Step 1 - Initial Consultation -->
+                    <div class="process-step relative pl-12 md:pl-0 md:grid md:grid-cols-5 gap-8">
+                        <div class="hidden md:block"></div>
+                        <div class="process-dot hidden md:flex w-8 h-8 bg-primary rounded-full items-center justify-center mx-auto">
+                            <span class="text-black font-bold">1</span>
+                        </div>
+                        <div class="md:col-span-3 bg-black border border-primary border-opacity-20 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold heading-font mb-2 text-primary">Initial Consultation</h3>
+                            <p class="text-gray-300">We begin with an in-depth discussion to understand your objectives, preferences, and requirements.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="process-step relative pl-12 md:pl-0 md:grid md:grid-cols-5 gap-8">
+                        <div class="hidden md:block"></div>
+                        <div class="process-dot hidden md:flex w-8 h-8 bg-primary rounded-full items-center justify-center mx-auto">
+                            <span class="text-black font-bold">2</span>
+                        </div>
+                        <div class="md:col-span-3 bg-black border border-primary border-opacity-20 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold heading-font mb-2">Strategy Development</h3>
+                            <p class="text-gray-400">Our team creates a customized plan tailored to your specific goals and market conditions.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="process-step relative pl-12 md:pl-0 md:grid md:grid-cols-5 gap-8">
+                        <div class="hidden md:block"></div>
+                        <div class="process-dot hidden md:flex w-8 h-8 bg-primary rounded-full items-center justify-center mx-auto">
+                            <span class="text-black font-bold">3</span>
+                        </div>
+                        <div class="md:col-span-3 bg-black border border-primary border-opacity-20 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold heading-font mb-2">Property Identification</h3>
+                            <p class="text-gray-400">We leverage our extensive network to source properties that match your criteria.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="process-step relative pl-12 md:pl-0 md:grid md:grid-cols-5 gap-8">
+                        <div class="hidden md:block"></div>
+                        <div class="process-dot hidden md:flex w-8 h-8 bg-primary rounded-full items-center justify-center mx-auto">
+                            <span class="text-black font-bold">4</span>
+                        </div>
+                        <div class="md:col-span-3 bg-black border border-primary border-opacity-20 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold heading-font mb-2">Due Diligence</h3>
+                            <p class="text-gray-400">Comprehensive analysis of all property aspects to ensure sound investment decisions.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 5 -->
+                    <div class="process-step relative pl-12 md:pl-0 md:grid md:grid-cols-5 gap-8">
+                        <div class="hidden md:block"></div>
+                        <div class="process-dot hidden md:flex w-8 h-8 bg-primary rounded-full items-center justify-center mx-auto">
+                            <span class="text-black font-bold">5</span>
+                        </div>
+                        <div class="md:col-span-3 bg-black border border-primary border-opacity-20 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold heading-font mb-2">Transaction Execution</h3>
+                            <p class="text-gray-400">Expert negotiation and seamless closing process with attention to every detail.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 6 -->
+                    <div class="process-step relative pl-12 md:pl-0 md:grid md:grid-cols-5 gap-8">
+                        <div class="hidden md:block"></div>
+                        <div class="process-dot hidden md:flex w-8 h-8 bg-primary rounded-full items-center justify-center mx-auto">
+                            <span class="text-black font-bold">6</span>
+                        </div>
+                        <div class="md:col-span-3 bg-black border border-primary border-opacity-20 rounded-lg p-6">
+                            <h3 class="text-xl font-semibold heading-font mb-2">Post-Sale Support</h3>
+                            <p class="text-gray-400">Ongoing services to maximize your property's value and your satisfaction.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+    <!-- Why Choose Us -->
+    <section class="py-16 bg-black">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Why Choose <span class="text-primary">Our Services</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">We stand apart through our commitment to excellence and client-focused approach.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-black border border-primary border-opacity-20 rounded-lg p-8">
+                    <div class="flex items-start mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+                            <i class="ri-star-line text-xl text-black"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold heading-font mb-2">Unmatched Expertise</h3>
+                            <p class="text-gray-400">Our team averages 15+ years in luxury real estate with specialized market knowledge.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-black border border-primary border-opacity-20 rounded-lg p-8">
+                    <div class="flex items-start mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+                            <i class="ri-shield-user-line text-xl text-black"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold heading-font mb-2">Client-Centric Approach</h3>
+                            <p class="text-gray-400">We prioritize your goals with customized strategies and white-glove service.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-black border border-primary border-opacity-20 rounded-lg p-8">
+                    <div class="flex items-start mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+                            <i class="ri-global-line text-xl text-black"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold heading-font mb-2">Global Network</h3>
+                            <p class="text-gray-400">Access to off-market properties worldwide through our international affiliations.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-black border border-primary border-opacity-20 rounded-lg p-8">
+                    <div class="flex items-start mb-6">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+                            <i class="ri-lock-2-line text-xl text-black"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold heading-font mb-2">Discretion Guaranteed</h3>
+                            <p class="text-gray-400">Strict confidentiality protocols for high-profile clients and sensitive transactions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="bg-primary text-black font-semibold px-8 py-3 !rounded-button hover:bg-opacity-90 transition-all duration-300 whitespace-nowrap">
+                    Schedule a Consultation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-black bg-opacity-95">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Client <span class="text-primary">Testimonials</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Hear from our satisfied clients about their experience with our services.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card border border-primary border-opacity-20 rounded-lg p-8">
+                    <div class="flex items-center mb-4">
+                        <div class="text-primary">
+                                                <i class="ri-star-fill"></i>
+                    <i class="ri-star-fill"></i>
+                    <i class="ri-star-fill"></i>
+                    <i class="ri-star-fill"></i>
+                    <i class="ri-star-fill"></i>
+                </div>
+            </div>
+            <p class="text-gray-300 mb-6">"AR Properties handled our $15M penthouse purchase with absolute discretion and professionalism. Their network gave us access to properties we never would have found on our own."</p>
+            <div class="flex items-center">
+                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center mr-4">
+                    <span class="text-black font-bold">AD</span>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold">Amanda Delacroix</h4>
+                    <p class="text-gray-400 text-sm">Private Equity Partner</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Service Comparison Table -->
+<section class="py-16 bg-black border-t border-primary border-opacity-20">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Service <span class="text-primary">Tiers</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Choose the level of service that matches your needs and expectations.</p>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="border-b border-primary border-opacity-20">
+                        <th class="text-left py-4 px-6 text-primary heading-font">Service Features</th>
+                        <th class="text-center py-4 px-6 text-primary heading-font">Standard</th>
+                        <th class="text-center py-4 px-6 text-primary heading-font">Premium</th>
+                        <th class="text-center py-4 px-6 text-primary heading-font">Concierge</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="border-b border-primary border-opacity-10">
+                        <td class="py-4 px-6 text-gray-300">Dedicated Agent</td>
+                        <td class="text-center py-4 px-6"><i class="ri-check-line text-primary text-xl"></i></td>
+                        <td class="text-center py-4 px-6"><i class="ri-check-line text-primary text-xl"></i></td>
+                        <td class="text-center py-4 px-6"><i class="ri-check-line text-primary text-xl"></i></td>
+                    </tr>
+                    <tr class="border-b border-primary border-opacity-10">
+                        <td class="py-4 px-6 text-gray-300">Custom Market Analysis</td>
+                        <td class="text-center py-4 px-6"><i class="ri-check-line text-primary text-xl"></i></td>
+                        <td class="text-center py-4 px-6"><i class="ri-check-line text-primary text-xl"></i></td>
+                        <td class="text-center py-4 px-6"><i class="ri-check-line text-primary text-xl"></i></td>
+                    </tr>
+                    <tr class="border-b border-primary border-opacity-10">
+                        <td class="py-4 px-6 text-gray-300">Off-Market Listings</td>
+                        <td class="text-center py-4 px-6"><i class="ri-close-line text-gray-500 text-xl"></i></td>
+                        <td class="text-center py-4 px-6"><i class="ri-check-line text-primary text-xl"></i></td>
+                        <td class="text-center py-4 px-6"><i class="ri-check-line text-primary text-xl"></i></td>
+                    </tr>
+                    <tr class="border-b border-primary border-opacity-10">
+                        <td class="py-4 px-6 text-gray-300">Priority Showings</td>
+                        <td class="text-center py-4 px-6"><i class="ri-close-line text-gray-500 text-xl"></i></td>
+                        <td class="text-center py-4 px-6"><i class="ri-check-line text-primary text-xl"></i></td>
+                        <td class="text-center py-4 px-6"><i class="ri-check-line text-primary text-xl"></i></td>
+                    </tr>
+                    <tr class="border-b border-primary border-opacity-10">
+                        <td class="py-4 px-6 text-gray-300">24/7 Availability</td>
+                        <td class="text-center py-4 px-6"><i class="ri-close-line text-gray-500 text-xl"></i></td>
+                        <td class="text-center py-4 px-6"><i class="ri-close-line text-gray-500 text-xl"></i></td>
+                        <td class="text-center py-4 px-6"><i class="ri-check-line text-primary text-xl"></i></td>
+                    </tr>
+                    <tr class="border-b border-primary border-opacity-10">
+                        <td class="py-4 px-6 text-gray-300">Full Relocation Services</td>
+                        <td class="text-center py-4 px-6"><i class="ri-close-line text-gray-500 text-xl"></i></td>
+                        <td class="text-center py-4 px-6"><i class="ri-close-line text-gray-500 text-xl"></i></td>
+                        <td class="text-center py-4 px-6"><i class="ri-check-line text-primary text-xl"></i></td>
+                    </tr>
+                    <tr>
+                        <td class="py-4 px-6 text-gray-300"></td>
+                        <td class="text-center py-4 px-6">
+                            <button class="border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 px-6 py-2 !rounded-button">
+                                Select
+                            </button>
+                        </td>
+                        <td class="text-center py-4 px-6">
+                            <button class="bg-primary text-black hover:bg-opacity-90 transition-colors duration-300 px-6 py-2 !rounded-button">
+                                Select
+                            </button>
+                        </td>
+                        <td class="text-center py-4 px-6">
+                            <button class="bg-gradient-to-r from-primary to-secondary text-black hover:opacity-90 transition-colors duration-300 px-6 py-2 !rounded-button">
+                                Select
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-16 bg-black bg-opacity-95">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Frequently Asked <span class="text-primary">Questions</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">Find answers to common questions about our services and process.</p>
+        </div>
+
+        <div class="max-w-3xl mx-auto">
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="border border-primary border-opacity-20 rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                        <h3 class="text-lg font-semibold heading-font">What makes AR Properties different from other agencies?</h3>
+                        <i class="ri-arrow-down-s-line text-primary text-xl transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-400">We specialize exclusively in ultra-high-end properties and offer white-glove service with complete discretion. Our agents average 15+ years in luxury real estate, and our global network gives clients access to off-market opportunities unavailable through traditional channels.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="border border-primary border-opacity-20 rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                        <h3 class="text-lg font-semibold heading-font">How do you determine the right price for my property?</h3>
+                        <i class="ri-arrow-down-s-line text-primary text-xl transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-400">Our pricing strategy combines comprehensive market analysis with proprietary valuation models. We examine recent sales of comparable properties, current market conditions, unique features of your home, and buyer demand patterns to determine the optimal listing price that maximizes your return while ensuring timely sale.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="border border-primary border-opacity-20 rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                        <h3 class="text-lg font-semibold heading-font">What is included in your Concierge Service tier?</h3>
+                        <i class="ri-arrow-down-s-line text-primary text-xl transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-400">Our Concierge Service provides end-to-end management of your real estate needs, including: 24/7 availability, private showings on demand, complete relocation services, interior design consultation, property management, and exclusive access to our partner network for private banking, legal services, and security consultation.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="border border-primary border-opacity-20 rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                        <h3 class="text-lg font-semibold heading-font">How do you ensure discretion for high-profile clients?</h3>
+                        <i class="ri-arrow-down-s-line text-primary text-xl transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-400">We implement strict confidentiality protocols including NDAs for all staff, anonymous property listings when required, private showings with verified buyers only, secure document handling, and the option to purchase through anonymous LLCs. Our team is trained in handling sensitive transactions for celebrities, executives, and public figures.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="border border-primary border-opacity-20 rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left">
+                        <h3 class="text-lg font-semibold heading-font">What markets do you specialize in?</h3>
+                        <i class="ri-arrow-down-s-line text-primary text-xl transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-400">While headquartered in New York, we operate globally with particular expertise in luxury markets including: Manhattan, Beverly Hills, Miami Beach, Aspen, Hamptons, London, Paris, Geneva, Dubai, Hong Kong, and Sydney. Our international network allows us to serve clients seamlessly across borders.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="py-16 bg-gradient-to-br from-black to-primary/10">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold heading-font mb-6">Ready to Experience <span class="text-primary">Exceptional Service</span>?</h2>
+        <p class="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">Contact us today for a confidential consultation with one of our luxury property specialists.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button class="bg-primary text-black font-semibold px-8 py-3 !rounded-button hover:bg-opacity-90 transition-all duration-300 whitespace-nowrap">
+                <i class="ri-phone-line mr-2"></i> Call Now: (212) 555-7890
+            </button>
+            <button class="border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 font-semibold px-8 py-3 !rounded-button whitespace-nowrap">
+                <i class="ri-mail-line mr-2"></i> Email Our Team
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // FAQ toggle functionality
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+                
+                // Close other open FAQs
+                faqToggles.forEach(otherToggle => {
+                    if (otherToggle !== toggle) {
+                        otherToggle.nextElementSibling.classList.add('hidden');
+                        otherToggle.querySelector('i').classList.remove('rotate-180');
+                    }
+                });
+            });
+        });
+
+        // Service tier selection
+        const tierButtons = document.querySelectorAll('table button');
+        tierButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                alert('Thank you for your interest! A representative will contact you to discuss this service tier.');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animation for service cards on scroll
+        const serviceCards = document.querySelectorAll('.service-card');
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeInUp');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        serviceCards.forEach(card => {
+            cardObserver.observe(card);
+        });
+
+        // CTA button interactions
+        const ctaButtons = document.querySelectorAll('.bg-primary, .border-primary');
+        ctaButtons.forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                if (this.classList.contains('border-primary')) {
+                    this.classList.add('shadow-lg', 'shadow-primary/20');
+                }
+            });
+            button.addEventListener('mouseleave', function() {
+                this.classList.remove('shadow-lg', 'shadow-primary/20');
+            });
+        });
+    });
+</script>
+</body>
+</html>

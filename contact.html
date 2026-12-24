@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Properties - Contact Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>tailwind.config={theme:{extend:{colors:{primary:'#006400',secondary:'#004d00'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #006400;
+            font-family: 'Poppins', sans-serif;
+        }
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .contact-card:hover {
+            box-shadow: 0 0 15px rgba(0, 100, 0, 0.3);
+            transform: translateY(-5px);
+        }
+        input:focus, textarea:focus {
+            border-color: #006400;
+            box-shadow: 0 0 0 2px rgba(0, 100, 0, 0.2);
+        }
+        .map-container {
+            filter: grayscale(100%) contrast(90%) brightness(70%) hue-rotate(60deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-95 border-b border-primary border-opacity-20">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-2xl font-['Pacifico'] text-primary">AR Properties</a>
+                
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Home</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Properties</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Services</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">About</a>
+                    <a href="#" class="text-primary hover:text-white transition-colors duration-300">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="hidden md:flex items-center px-4 py-2 border border-primary text-primary hover:bg-primary hover:text-black transition-colors duration-300 !rounded-button whitespace-nowrap">
+                        <i class="ri-user-line mr-2"></i> Sign In
+                    </button>
+                    <button class="md:hidden w-10 h-10 flex items-center justify-center text-primary">
+                        <i class="ri-menu-line text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contact Hero -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=luxury%20real%20estate%20office%20reception%2C%20modern%20design%2C%20dark%20wood%20and%20glass%2C%20professional%20atmosphere%2C%20green%20accents&width=1920&height=600&seq=18&orientation=landscape');">
+            <div class="absolute inset-0 bg-black bg-opacity-70"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center">
+                <h1 class="text-white text-4xl md:text-5xl lg:text-6xl font-bold heading-font mb-4">Contact <span class="text-primary">Our Team</span></h1>
+                <p class="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto">Reach out to our luxury property specialists for personalized assistance with your real estate needs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Methods -->
+    <section class="py-16 bg-black">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Contact Card 1 -->
+                <div class="contact-card bg-black border border-primary border-opacity-20 rounded-lg p-8 transition-all duration-300">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-phone-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Phone</h3>
+                    <p class="text-gray-400 mb-4">Speak directly with one of our luxury property consultants.</p>
+                    <a href="tel:+12125557890" class="text-primary text-lg font-medium hover:text-white transition-colors duration-300">+1 (212) 555-7890</a>
+                    <p class="text-gray-500 text-sm mt-2">Mon-Fri: 9AM-6PM EST</p>
+                </div>
+                
+                <!-- Contact Card 2 -->
+                <div class="contact-card bg-black border border-primary border-opacity-20 rounded-lg p-8 transition-all duration-300">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-mail-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Email</h3>
+                    <p class="text-gray-400 mb-4">Send us your inquiries and we'll respond within 24 hours.</p>
+                    <a href="mailto:info@arproperties.com" class="text-primary text-lg font-medium hover:text-white transition-colors duration-300">info@arproperties.com</a>
+                    <p class="text-gray-500 text-sm mt-2">For urgent matters, please call</p>
+                </div>
+                
+                <!-- Contact Card 3 -->
+                <div class="contact-card bg-black border border-primary border-opacity-20 rounded-lg p-8 transition-all duration-300">
+                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center mb-6">
+                        <i class="ri-map-pin-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold heading-font mb-4">Office</h3>
+                    <p class="text-gray-400 mb-4">Visit our flagship office in Manhattan by appointment.</p>
+                    <p class="text-primary text-lg font-medium">1234 Park Avenue</p>
+                    <p class="text-primary">New York, NY 10022</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form + Map -->
+    <section class="py-16 bg-black bg-opacity-95">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-black border border-primary border-opacity-20 rounded-lg p-8">
+                    <h2 class="text-2xl md:text-3xl font-bold heading-font mb-6">Send Us a <span class="text-primary">Message</span></h2>
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="firstName" class="block text-gray-400 mb-2">First Name</label>
+                                <input type="text" id="firstName" class="w-full bg-black border border-primary border-opacity-20 text-white px-4 py-3 rounded focus:outline-none" required>
+                            </div>
+                            <div>
+                                <label for="lastName" class="block text-gray-400 mb-2">Last Name</label>
+                                <input type="text" id="lastName" class="w-full bg-black border border-primary border-opacity-20 text-white px-4 py-3 rounded focus:outline-none" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-400 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full bg-black border border-primary border-opacity-20 text-white px-4 py-3 rounded focus:outline-none" required>
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-gray-400 mb-2">Phone</label>
+                            <input type="tel" id="phone" class="w-full bg-black border border-primary border-opacity-20 text-white px-4 py-3 rounded focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-gray-400 mb-2">Subject</label>
+                            <select id="subject" class="w-full bg-black border border-primary border-opacity-20 text-white px-4 py-3 rounded focus:outline-none appearance-none">
+                                <option value="">Select a subject</option>
+                                <option value="property-inquiry">Property Inquiry</option>
+                                <option value="valuation">Property Valuation</option>
+                                <option value="investment">Investment Advisory</option>
+                                <option value="relocation">Relocation Services</option>
+                                <option value="general">General Question</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-gray-400 mb-2">Message</label>
+                            <textarea id="message" rows="5" class="w-full bg-black border border-primary border-opacity-20 text-white px-4 py-3 rounded focus:outline-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary text-black font-semibold py-3 px-6 !rounded-button hover:bg-opacity-90 transition-all duration-300">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Map -->
+                <div class="h-full">
+                    <div class="h-full w-full rounded-lg overflow-hidden map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.215256835253!2d-73.97370792403307!3d40.75889597138996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c258f9cfcb250d%3A0xdb570ddcb766e3a8!2sPark%20Ave%2C%20New%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1712345678901!5m2!1sen!2s" 
+                                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    <div class="mt-4 flex items-center text-gray-400">
+                        <i class="ri-information-line mr-2"></i>
+                        <p class="text-sm">By appointment only. Please contact us to schedule a visit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 bg-black">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold heading-font mb-4">Our <span class="text-primary">Team</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Meet our dedicated luxury property specialists ready to assist you.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Team Member 1 -->
+                <div class="bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300 hover:border-opacity-40">
+                    <div class="h-64 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=professional%20luxury%20real%20estate%20agent%2C%40%20business%20attire%2C%20serious%20expression%2C%20dark%20background%2C%20high-end%20portrait&width=600&height=400&seq=19&orientation=portrait');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold heading-font">Alexander Roth</h3>
+                        <p class="text-primary mb-3">Founder & CEO</p>
+                        <p class="text-gray-400 text-sm mb-4">20+ years in luxury real estate. Specializes in ultra-high-net-worth clients.</p>
+                        <a href="#" class="inline-flex items-center text-primary hover:text-white transition-colors duration-300 text-sm">
+                            <i class="ri-mail-line mr-2"></i> Contact Alexander
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300 hover:border-opacity-40">
+                    <div class="h-64 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=professional%20female%20real%20estate%20agent%2C%20elegant%20business%20attire%2C%20confident%20expression%2C%20dark%20background%2C%20high-end%20portrait&width=600&height=400&seq=20&orientation=portrait');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold heading-font">Sophia Laurent</h3>
+                        <p class="text-primary mb-3">Senior Property Advisor</p>
+                        <p class="text-gray-400 text-sm mb-4">Specializes in international relocations and luxury condominiums.</p>
+                        <a href="#" class="inline-flex items-center text-primary hover:text-white transition-colors duration-300 text-sm">
+                            <i class="ri-mail-line mr-2"></i> Contact Sophia
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300 hover:border-opacity-40">
+                    <div class="h-64 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=professional%20male%20real%20estate%20agent%2C%20modern%20business%20attire%2C%20friendly%20expression%2C%20dark%20background%2C%20high-end%20portrait&width=600&height=400&seq=21&orientation=portrait');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold heading-font">Michael Chen</h3>
+                        <p class="text-primary mb-3">Investment Director</p>
+                        <p class="text-gray-400 text-sm mb-4">Expert in commercial real estate and portfolio strategy.</p>
+                        <a href="#" class="inline-flex items-center text-primary hover:text-white transition-colors duration-300 text-sm">
+                            <i class="ri-mail-line mr-2"></i> Contact Michael
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Team Member 4 -->
+                <div class="bg-black border border-primary border-opacity-20 rounded-lg overflow-hidden transition-all duration-300 hover:border-opacity-40">
+                    <div class="h-64 bg-cover bg-center" style="background-image: url('https://readdy.ai/api/search-image?query=professional%20female%20real%20estate%20agent%2C%20elegant%20dress%2C%20serious%20expression%2C%20dark%20background%2C%20high-end%20portrait&width=600&height=400&seq=22&orientation=portrait');"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold heading-font">Olivia Bennett</h3>
+                        <p class="text-primary mb-3">Private Client Advisor</p>
+                        <p class="text-gray-400 text-sm mb-4">Specializes in discreet transactions for high-profile clients.</p>
+                        <a href="#" class="inline-flex items-center text-primary hover:text-white transition-colors duration-300 text-sm">
+                            <i class="ri-mail-line mr-2"></i> Contact Olivia
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            const mobileMenuButton = document.querySelector('header .md\\:hidden');
+            const nav = document.querySelector('header nav');
+            
+            if (mobileMenuButton && nav) {
+                mobileMenuButton.addEventListener('click', function() {
+                    nav.classList.toggle('hidden');
+                    document.body.style.overflow = nav.classList.contains('hidden') ? 'auto' : 'hidden';
+                });
+            }
+
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your message! We will respond to you shortly.');
+                    this.reset();
+                });
+            }
+
+            // Team member contact links
+            const teamLinks = document.querySelectorAll('.p-6 a');
+            teamLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const memberName = this.closest('.p-6').querySelector('h3').textContent;
+                    alert(`You've requested to contact ${memberName}. A new email will be opened.`);
+                });
+            });
+
+            // Contact card hover effects
+            const contactCards = document.querySelectorAll('.contact-card');
+            contactCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
